@@ -1,64 +1,113 @@
-# Arduino EV DC Charging & Monitoring System
+# Arduino EV DC Charging and Monitoring System
 
-An Arduino-based educational prototype designed to control and monitor a 5V DC charging process.
+An educational Arduino-based DC charging and monitoring prototype designed to demonstrate charging control, electrical measurements, environmental monitoring, and energy tracking.
 
-## Project Overview
-
-This project simulates an electric vehicle charging system using a power bank as the battery. It provides manual charging control, real-time voltage and current monitoring, temperature monitoring, and visual and audible status notifications.
+The project uses a power bank as a battery representation and a 5V DC charging line. It is a learning prototype, not a real electric vehicle charger.
 
 ## Features
 
-- Manual charging start and stop using push buttons
-- Relay-based charging control
-- Voltage, current, and power measurement using INA219
-- Temperature and humidity monitoring using DHT11
-- 16x2 I2C LCD display
-- RGB LED charging status indicator
+- Manual charging start and stop control
+- Relay-based charging line control
+- Voltage, current, and power measurement with INA219
+- Temperature and humidity monitoring with DHT11
+- 16x2 I2C LCD with four information pages
+- RGB LED charging status indication
 - Buzzer notifications
-- Portable demonstration using power banks
+- Session-based energy and capacity tracking (Wh / mAh)
+- Cumulative energy and capacity tracking (Wh / mAh)
+- EEPROM data storage to preserve recorded values after Arduino reset
 
 ## Hardware Components
 
 - Arduino Uno
 - INA219 voltage and current sensor
-- 5V single-channel relay module
 - DHT11 temperature and humidity sensor
-- 16x2 I2C LCD
+- 16x2 I2C LCD (0x3F)
+- 5V single-channel relay module
 - KY-016 RGB LED module
 - Push buttons
 - Passive buzzer
-- Power banks and USB cables
+- 5V power banks
+- Connecting wires
 
-## Working Principle
+## LCD Display Pages
 
-The system uses a relay to control the positive charging line.
+| Page | Information |
+|---|---|
+| 1 | Charging status, temperature, voltage, current |
+| 2 | Humidity and instant power |
+| 3 | Current session energy (Wh) and capacity (mAh) |
+| 4 | Cumulative energy (Wh) and capacity (mAh) |
 
-When the system is in standby mode, the relay keeps the charging circuit disconnected. Pressing the start button activates the relay and allows charging. Pressing the stop button disconnects the charging circuit.
+## Energy Tracking
 
-The INA219 sensor measures voltage, current, and power during operation.
+The system maintains two separate measurement records:
 
-## Project Status
+**Session tracking**
+- Resets when a new charging session starts.
+- Retains the last session values when charging stops.
 
-**Version 1.0 – Working Prototype**
+**Cumulative tracking**
+- Adds the measurements from each charging session.
+- Is stored in Arduino EEPROM.
+- Is restored after an Arduino reset.
 
-- Manual charging control: Implemented
-- Relay control: Implemented
-- Voltage and current monitoring: Implemented
-- LCD status display: Implemented
-- Temperature and humidity monitoring: Implemented
+EEPROM data is saved when charging starts, when charging stops, and periodically during charging (every 60 seconds).
 
-## Future Improvements
+An unexpected reset may cause the measurements since the last EEPROM save to be lost.
 
-- Automatic charging completion detection
-- Temperature-based safety shutdown
-- Charging data logging
-- Charging progress estimation
+## Pin Connections
 
-## Disclaimer
+| Component | Arduino Pin |
+|---|---|
+| DHT11 | D2 |
+| Charging Button | D4 |
+| Page Button | D5 |
+| Buzzer | D6 |
+| Relay | D8 |
+| RGB Red | D9 |
+| RGB Green | D10 |
+| RGB Blue | D11 |
+| INA219 SDA | A4 |
+| INA219 SCL | A5 |
+| LCD SDA | A4 |
+| LCD SCL | A5 |
 
-This is a low-voltage educational prototype. It is not a commercial EV charger and is not intended for charging real electric vehicle batteries.
+## Software Libraries
 
-## License
+- Wire
+- LiquidCrystal_I2C
+- DHT
+- Adafruit INA219
+- EEPROM (Arduino built-in library)
 
-MIT License
+## Versions
+
+**V1.0**
+- Initial working prototype.
+- Manual charging control.
+- Voltage, current, power, temperature, and humidity monitoring.
+- LCD, RGB LED, relay, and buzzer integration.
+
+**V1.1**
+- Added session-based energy tracking (Wh and mAh).
+- Added cumulative energy tracking (Wh and mAh).
+- Added EEPROM data storage.
+- Added four LCD information pages.
+- Improved LCD information layout.
+
+## Important Notes
+
+- This project is an educational 5V DC prototype, not an actual EV charging station.
+- INA219 measurements represent the electrical energy and capacity measured on the charging input line. They do not directly indicate the internal battery state of charge.
+- The displayed energy and capacity values are measurement-based estimates.
+- Use suitable wiring for the charging current and insulate exposed connections.
+- Never connect a 9V supply directly to a 5V power bank input.
+- The system starts in standby mode after an Arduino reset.
+
+## Project Purpose
+
+The purpose of this project is to demonstrate practical applications of microcontrollers, electrical measurement sensors, relay control, LCD interfaces, and basic energy monitoring.
+
+Developed as an educational project in Control and Automation Technology.
 
