@@ -30,6 +30,14 @@ The project uses a power bank as a battery representation and a 5V DC charging l
 - 5V power banks
 - Connecting wires
 
+## Circuit Diagram
+
+The following diagram shows the hardware connections of the V1.1 prototype.
+
+![Arduino EV Charging System V1.1 Wiring Diagram](Arduino_EV_Charging_System_V1_1_Wiring.png)
+
+**Editable Fritzing Project:** [Download Fritzing File](Arduino_EV_Charging_System_V1_1_Wiring.fzz)
+
 ## LCD Display Pages
 
 | Page | Information |
