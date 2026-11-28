@@ -1,56 +1,112 @@
 # Arduino Kontrollü Elektrikli Araç DC Şarj ve Takip Sistemi
 
-## Proje Hakkında
+Şarj kontrolü, elektriksel ölçüm, ortam takibi ve enerji hesaplama uygulamalarını göstermek amacıyla geliştirilen Arduino tabanlı eğitim prototipidir.
 
-Bu proje, Arduino Uno kullanılarak geliştirilmiş eğitim amaçlı bir DC şarj kontrol ve takip prototipidir.
-
-Elektrikli araç bataryasını temsil etmek amacıyla bir powerbank kullanılmıştır. Sistem, şarj işlemini manuel olarak kontrol ederken gerilim, akım, güç ve ortam sıcaklığını takip eder.
+Projede batarya temsili olarak bir powerbank kullanılmaktadır. Sistem 5V DC şarj hattı üzerinden çalışır. Gerçek bir elektrikli araç şarj istasyonu değildir.
 
 ## Özellikler
 
-- Butonlarla manuel şarj başlatma ve durdurma
-- Röle ile şarj hattının kontrol edilmesi
+- Manuel şarj başlatma ve durdurma
+- Röle kontrollü şarj hattı
 - INA219 ile gerilim, akım ve güç ölçümü
 - DHT11 ile sıcaklık ve nem takibi
-- 16x2 I2C LCD ekran
-- RGB LED ile çalışma durumunun gösterilmesi
+- Dört bilgi sayfalı 16x2 I2C LCD ekran
+- RGB LED ile şarj durumunun gösterilmesi
 - Buzzer ile sesli bildirim
+- Oturum bazlı enerji ve kapasite takibi (Wh / mAh)
+- Genel toplam enerji ve kapasite takibi (Wh / mAh)
+- Arduino resetlendiğinde kayıtların korunması için EEPROM kullanımı
 
-## Kullanılan Malzemeler
+## Kullanılan Donanımlar
 
 - Arduino Uno
 - INA219 gerilim ve akım sensörü
-- 5V tek kanallı röle modülü
 - DHT11 sıcaklık ve nem sensörü
-- 16x2 I2C LCD
+- 16x2 I2C LCD ekran (0x3F)
+- 5V tek kanallı röle modülü
 - KY-016 RGB LED modülü
 - Butonlar
 - Pasif buzzer
-- Powerbank ve USB kabloları
+- 5V powerbank'ler
+- Bağlantı kabloları
 
-## Çalışma Prensibi
+## LCD Ekran Sayfaları
 
-Sistem bekleme durumundayken röle şarj hattını açık tutar. Başlat butonuna basıldığında röle devreye girerek şarj işlemini başlatır. Bitir butonuna basıldığında röle şarj bağlantısını keser.
+| Sayfa | Gösterilen Bilgiler |
+|---|---|
+| 1 | Şarj durumu, sıcaklık, gerilim ve akım |
+| 2 | Nem ve anlık güç |
+| 3 | Mevcut şarj oturumunun enerjisi (Wh) ve kapasitesi (mAh) |
+| 4 | Genel toplam enerji (Wh) ve kapasite (mAh) |
 
-INA219 sensörü şarj sırasında gerilim, akım ve güç değerlerini ölçer. LCD ekran üzerinden ölçümler ve sistem durumu takip edilebilir.
+## Enerji Takibi
 
-## Proje Durumu
+Sistem iki ayrı ölçüm kaydı tutar:
 
-**Sürüm 1.0 – Çalışan Prototip**
+**Oturum takibi**
+- Yeni şarj başlatıldığında sıfırlanır.
+- Şarj durdurulduğunda son değerlerini korur.
 
-- Manuel şarj kontrolü: Tamamlandı
-- Röle kontrolü: Tamamlandı
-- Gerilim ve akım ölçümü: Tamamlandı
-- LCD ekran: Tamamlandı
-- Sıcaklık ve nem takibi: Tamamlandı
+**Genel toplam takibi**
+- Her şarj oturumundaki ölçümleri biriktirir.
+- Arduino EEPROM hafızasına kaydedilir.
+- Arduino resetlendiğinde kayıtlı değerler geri yüklenir.
 
-## Gelecek Geliştirmeler
+EEPROM kaydı şarj başlatıldığında, durdurulduğunda ve şarj devam ederken belirli aralıklarla (60 saniyede bir) yapılır.
 
-- Otomatik şarj bitiş algılama
-- Sıcaklığa bağlı güvenlik durdurması
-- Şarj verilerinin kaydedilmesi
-- Şarj ilerlemesinin tahmini
+Beklenmedik bir reset durumunda son EEPROM kaydından sonraki ölçümler kaybolabilir.
 
-## Güvenlik Uyarısı
+## Pin Bağlantıları
 
-Bu sistem düşük gerilimli, eğitim amaçlı bir prototiptir. Ticari bir elektrikli araç şarj cihazı değildir ve gerçek elektrikli araç bataryalarını şarj etmek için kullanılmamalıdır.
+| Bileşen | Arduino Pini |
+|---|---|
+| DHT11 | D2 |
+| Şarj Butonu | D4 |
+| Sayfa Butonu | D5 |
+| Buzzer | D6 |
+| Röle | D8 |
+| RGB Kırmızı | D9 |
+| RGB Yeşil | D10 |
+| RGB Mavi | D11 |
+| INA219 SDA | A4 |
+| INA219 SCL | A5 |
+| LCD SDA | A4 |
+| LCD SCL | A5 |
+
+## Kullanılan Yazılım Kütüphaneleri
+
+- Wire
+- LiquidCrystal_I2C
+- DHT
+- Adafruit INA219
+- EEPROM (Arduino yerleşik kütüphanesi)
+
+## Sürümler
+
+**V1.0**
+- İlk çalışan prototip.
+- Manuel şarj kontrolü.
+- Gerilim, akım, güç, sıcaklık ve nem takibi.
+- LCD, RGB LED, röle ve buzzer entegrasyonu.
+
+**V1.1**
+- Oturum bazlı enerji takibi (Wh ve mAh).
+- Genel toplam enerji takibi (Wh ve mAh).
+- EEPROM ile veri saklama.
+- Dört LCD bilgi sayfası.
+- LCD ekran bilgilerinin yeniden düzenlenmesi.
+
+## Önemli Notlar
+
+- Bu proje eğitim amaçlı 5V DC prototiptir; gerçek bir elektrikli araç şarj istasyonu değildir.
+- INA219 ölçümleri şarj giriş hattındaki elektriksel enerji ve kapasiteyi gösterir. Powerbank'in iç bataryasının gerçek doluluk yüzdesini doğrudan göstermez.
+- Gösterilen enerji ve kapasite değerleri ölçüme dayalı hesaplamalardır.
+- Şarj akımına uygun kablo kullanılmalı ve açıkta kalan bağlantılar izole edilmelidir.
+- 9V besleme doğrudan 5V powerbank girişine bağlanmamalıdır.
+- Arduino resetlendiğinde sistem güvenlik amacıyla bekleme modunda başlar.
+
+## Projenin Amacı
+
+Bu projenin amacı mikrodenetleyiciler, elektriksel ölçüm sensörleri, röle kontrolü, LCD arayüzleri ve temel enerji takibi uygulamalarını pratik olarak göstermektir.
+
+Kontrol ve Otomasyon Teknolojisi alanında eğitim projesi olarak geliştirilmiştir.
