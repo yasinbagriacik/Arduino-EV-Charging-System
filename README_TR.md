@@ -30,6 +30,14 @@ Projede batarya temsili olarak bir powerbank kullanılmaktadır. Sistem 5V DC ş
 - 5V powerbank'ler
 - Bağlantı kabloları
 
+## Devre Şeması
+
+Aşağıdaki şema, V1.1 prototipinin donanım bağlantılarını göstermektedir.
+
+![Arduino EV Şarj ve Takip Sistemi V1.1 Devre Şeması](Arduino_EV_Charging_System_V1_1_Wiring.png)
+
+**Düzenlenebilir Fritzing Projesi:** [Fritzing Dosyasını İndir](Arduino_EV_Charging_System_V1_1_Wiring.fzz)
+
 ## LCD Ekran Sayfaları
 
 | Sayfa | Gösterilen Bilgiler |
