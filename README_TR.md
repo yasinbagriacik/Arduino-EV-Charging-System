@@ -110,7 +110,7 @@ Beklenmedik bir reset durumunda son EEPROM kaydından sonraki ölçümler kaybol
 - Dört LCD bilgi sayfası.
 - LCD ekran bilgilerinin yeniden düzenlenmesi.
 
-### V1.2
+**V1.2**
 
 - Başlangıç batarya SOC seçimi eklendi (%25, %50, %75, %100).
 - Tahmini batarya doluluk oranı hesaplama özelliği eklendi.
