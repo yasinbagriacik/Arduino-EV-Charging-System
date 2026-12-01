@@ -110,7 +110,7 @@ An unexpected reset may cause the measurements since the last EEPROM save to be 
 - Added four LCD information pages.
 - Improved LCD information layout.
 
-  ### V1.2
+**V1.2**
 
 - Added selectable initial battery SOC (25%, 50%, 75%, 100%).
 - Added estimated battery SOC calculation.
