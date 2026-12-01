@@ -10,12 +10,17 @@ Projede batarya temsili olarak bir powerbank kullanılmaktadır. Sistem 5V DC ş
 - Röle kontrollü şarj hattı
 - INA219 ile gerilim, akım ve güç ölçümü
 - DHT11 ile sıcaklık ve nem takibi
-- Dört bilgi sayfalı 16x2 I2C LCD ekran
+- Beş bilgi sayfalı 16x2 I2C LCD ekran
 - RGB LED ile şarj durumunun gösterilmesi
 - Buzzer ile sesli bildirim
 - Oturum bazlı enerji ve kapasite takibi (Wh / mAh)
 - Genel toplam enerji ve kapasite takibi (Wh / mAh)
-- Arduino resetlendiğinde kayıtların korunması için EEPROM kullanımı
+- EEPROM ile verilerin saklanması
+- Başlangıç batarya SOC seçimi (%25, %50, %75, %100)
+- Tahmini batarya doluluk oranı (SOC) hesaplama
+- Kalan enerji miktarının hesaplanması
+- Daha kararlı süre tahmini için ortalama güç hesabı
+- Tahmini kalan şarj süresinin LCD ekranında gösterilmesi
 
 ## Kullanılan Donanımlar
 
@@ -46,6 +51,7 @@ Aşağıdaki şema, V1.1 prototipinin donanım bağlantılarını göstermektedi
 | 2 | Nem ve anlık güç |
 | 3 | Mevcut şarj oturumunun enerjisi (Wh) ve kapasitesi (mAh) |
 | 4 | Genel toplam enerji (Wh) ve kapasite (mAh) |
+| 5 | Başlangıç SOC seçimi / Tahmini SOC ve kalan şarj süresi |
 
 ## Enerji Takibi
 
@@ -104,6 +110,14 @@ Beklenmedik bir reset durumunda son EEPROM kaydından sonraki ölçümler kaybol
 - Dört LCD bilgi sayfası.
 - LCD ekran bilgilerinin yeniden düzenlenmesi.
 
+### V1.2
+
+- Başlangıç batarya SOC seçimi eklendi (%25, %50, %75, %100).
+- Tahmini batarya doluluk oranı hesaplama özelliği eklendi.
+- Kalan enerji miktarı hesaplaması eklendi.
+- Daha kararlı süre tahmini için ortalama güç hesabı eklendi.
+- Tahmini kalan şarj süresi LCD'nin 5. sayfasına eklendi.
+
 ## Önemli Notlar
 
 - Bu proje eğitim amaçlı 5V DC prototiptir; gerçek bir elektrikli araç şarj istasyonu değildir.
@@ -112,6 +126,7 @@ Beklenmedik bir reset durumunda son EEPROM kaydından sonraki ölçümler kaybol
 - Şarj akımına uygun kablo kullanılmalı ve açıkta kalan bağlantılar izole edilmelidir.
 - 9V besleme doğrudan 5V powerbank girişine bağlanmamalıdır.
 - Arduino resetlendiğinde sistem güvenlik amacıyla bekleme modunda başlar.
+- SOC ve kalan şarj süresi; ölçülen giriş enerjisi, varsayılan batarya kapasitesi ve şarj verimi üzerinden hesaplanan yazılımsal tahminlerdir. Doğrudan BMS ölçümü değildir.
 
 ## Projenin Amacı
 
