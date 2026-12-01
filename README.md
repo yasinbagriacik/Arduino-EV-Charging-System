@@ -10,12 +10,17 @@ The project uses a power bank as a battery representation and a 5V DC charging l
 - Relay-based charging line control
 - Voltage, current, and power measurement with INA219
 - Temperature and humidity monitoring with DHT11
-- 16x2 I2C LCD with four information pages
+- 16x2 I2C LCD with five information pages
 - RGB LED charging status indication
 - Buzzer notifications
 - Session-based energy and capacity tracking (Wh / mAh)
 - Cumulative energy and capacity tracking (Wh / mAh)
-- EEPROM data storage to preserve recorded values after Arduino reset
+- EEPROM data storage
+- Selectable initial battery SOC (25%, 50%, 75%, 100%)
+- Estimated battery State of Charge (SOC) calculation
+- Remaining energy calculation
+- Average power calculation for more stable estimation
+- Estimated remaining charging time display
 
 ## Hardware Components
 
@@ -46,6 +51,7 @@ The following diagram shows the hardware connections of the V1.1 prototype.
 | 2 | Humidity and instant power |
 | 3 | Current session energy (Wh) and capacity (mAh) |
 | 4 | Cumulative energy (Wh) and capacity (mAh) |
+| 5 | Initial SOC selection / Estimated SOC and remaining charging time |
 
 ## Energy Tracking
 
@@ -104,6 +110,14 @@ An unexpected reset may cause the measurements since the last EEPROM save to be 
 - Added four LCD information pages.
 - Improved LCD information layout.
 
+  ### V1.2
+
+- Added selectable initial battery SOC (25%, 50%, 75%, 100%).
+- Added estimated battery SOC calculation.
+- Added remaining energy calculation.
+- Added average power calculation for more stable time estimation.
+- Added estimated remaining charging time to LCD page 5.
+
 ## Important Notes
 
 - This project is an educational 5V DC prototype, not an actual EV charging station.
@@ -112,6 +126,7 @@ An unexpected reset may cause the measurements since the last EEPROM save to be 
 - Use suitable wiring for the charging current and insulate exposed connections.
 - Never connect a 9V supply directly to a 5V power bank input.
 - The system starts in standby mode after an Arduino reset.
+- SOC and remaining charging time are software estimates based on measured input energy, assumed battery capacity, and charging efficiency. They are not direct BMS measurements.
 
 ## Project Purpose
 
